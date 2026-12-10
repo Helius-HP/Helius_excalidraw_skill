@@ -9,16 +9,18 @@
 //
 // wrap mirrors the plugin's own id semantics (ExcalidrawData.
 // findNewTextElementsInScene): a text element's block id IS its element id,
-// and ids longer than 8 characters are renamed to a fresh 8-char id with
-// every scene reference rewired — so files we write and files the plugin
-// re-saves stay block-reference-compatible.
+// and ids that are not exactly 8 characters are renamed to a fresh 8-char id
+// with every scene reference rewired — so files we write and files the plugin
+// re-saves stay block-reference-compatible. The plugin reads the section with
+// /\s\^(.{8})[\n]+/g, so a shorter id is not seen and its text is merged into
+// the next entry.
 
 import { canonicalizeKeys } from './expand-elements.js';
 
 const ID_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 // Obsidian block ids are alphanumeric-and-dash only — an id containing "_"
 // would be written as an unresolvable block reference, so rename those too.
-const BLOCK_ID_RE = /^[A-Za-z0-9-]{1,8}$/;
+const BLOCK_ID_RE = /^[A-Za-z0-9-]{8}$/;
 
 export function isObsidianExcalidrawMd(content: string): boolean {
   // Raw scene JSON always starts with { or [ — never treat it as markdown,
