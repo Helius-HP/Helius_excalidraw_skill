@@ -3,7 +3,7 @@
 ## Defaults
 
 - Canvas base URL: `EXPRESS_SERVER_URL` (default `http://127.0.0.1:3000`); CLI also accepts `--url <canvasUrl>`
-- Canvas health: `GET /health` or `npx -y mcp-excalidraw-server status`
+- Canvas health: `GET /health` or `excalidraw-canvas status`
 - Auto-start: any canvas-touching CLI command starts the server if it's down (opt out with `EXCALIDRAW_NO_AUTOSTART=1`)
 - Persistence: `EXCALIDRAW_DATA_DIR` keeps elements, image files and named snapshots across restarts; unset means in-memory only. Selection is never persisted.
 - Sharing: `EXCALIDRAW_SHARE_UPLOAD_URL` and `EXCALIDRAW_SHARE_BASE_URL` select a self-hosted backend/app; defaults use excalidraw.com.
@@ -11,7 +11,7 @@
 
 ## CLI Reference
 
-`npx -y mcp-excalidraw-server <command>` (or `excalidraw-canvas <command>` after `npm i -g`).
+`excalidraw-canvas <command>` (a build of this fork on `PATH`; see SKILL.md Step 0).
 JSON results on stdout — except `describe` (plain text) and raw-content output when `--out` is omitted (`export` scene JSON, `screenshot --format svg`). Diagnostics on stderr. Exit codes: 0 ok, 1 error, 2 usage, 3 canvas unreachable, 4 browser tab required (only `mermaid` and `screenshot --renderer browser`). Explicit `start` overrides `EXCALIDRAW_NO_AUTOSTART=1`.
 
 ### Server
